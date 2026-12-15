@@ -1,0 +1,9 @@
+# 1. 建立虛擬環境
+python -m venv venv
+
+# 2. 啟動虛擬環境
+# Windows (PowerShell):
+.\venv\Scripts\Activate.ps1
+
+# 3. 安裝 openai
+python -m pip install openai

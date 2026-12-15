@@ -1,0 +1,20 @@
+# Step 6 & 7：執行 migrate 與 upgrade，並驗證舊資料仍在
+#!flask --app app db migrate -m "add phone_number"
+#!flask --app app db upgrade
+# or 
+#python -m flask --app app db migrate -m "add phone_number"
+#python -m --app app db upgrade 
+
+
+
+import sys
+if 'app' in sys.modules:
+    del sys.modules['app']
+
+from app import app, db, User
+
+with app.app_context():
+    print("--- Upgrade 後的資料庫狀態 ---")
+    for u in User.query.all():
+        print(f"ID: {u.id}, Name: {u.name}, Phone: {u.phone_number}")
+

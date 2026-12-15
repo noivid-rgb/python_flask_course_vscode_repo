@@ -1,0 +1,2 @@
+python -m flask --app app db migrate -m "add phone_number"
+python -m flask --app app db upgrade
